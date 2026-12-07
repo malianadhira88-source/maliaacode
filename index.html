@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MALIAACODE | Digital Hub &amp; Portfolio Produk Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#beranda" class="brand" onclick="navigateTo('beranda')">
+                <div class="brand-logo">MC</div>
+                <div>
+                    <span class="brand-name">MALIA<span>CODE</span></span>
+                    <small class="brand-tag">DIGITAL HUB</small>
+                </div>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#beranda" data-page="beranda" class="nav-item active" onclick="navigateTo('beranda')">Beranda</a>
+                <a href="#tentang" data-page="tentang" class="nav-item" onclick="navigateTo('tentang')">Tentang Kami</a>
+                <a href="#produk" data-page="produk" class="nav-item" onclick="navigateTo('produk')">Produk</a>
+                <a href="#testimoni" data-page="testimoni" class="nav-item" onclick="navigateTo('testimoni')">Testimoni</a>
+                <a href="#kontak" data-page="kontak" class="nav-item" onclick="navigateTo('kontak')">Kontak</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="cart-btn" onclick="toggleCart()" title="Keranjang Belanja">
+                    🛒 <span id="cartCount">0</span>
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="navigateTo('produk')">Katalog Produk</button>
+                <button class="mobile-toggle" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- ==================== PAGE: BERANDA ==================== -->
+        <section id="page-beranda" class="page-section active">
+            <!-- HERO -->
+            <div class="hero">
+                <div class="container hero-grid">
+                    <div class="hero-content">
+                        <span class="badge">🚀 Solusi Produk Digital &amp; Infrastruktur Web</span>
+                        <h1>Bangun Bisnis Digital Lebih Cepat dengan <span>Ekosistem Terintegrasi</span></h1>
+                        <p>
+                            Temukan koleksi Source Code aplikasi siap pakai, layanan Cloud Hosting performa tinggi,
+                            hingga solusi integrasi Marketplace dalam satu platform profesional.
+                        </p>
+                        <div class="hero-cta">
+                            <button class="btn btn-primary" onclick="navigateTo('produk')">Jelajahi Produk →</button>
+                            <button class="btn btn-outline" onclick="navigateTo('kontak')">Konsultasi Gratis</button>
+                        </div>
+
+                        <!-- DOMAIN CHECKER WIDGET -->
+                        <div class="domain-box">
+                            <div class="domain-label">🌐 Cek Ketersediaan Nama Domain Anda</div>
+                            <form class="domain-form" onsubmit="checkDomain(event)">
+                                <input type="text" id="domainInput" placeholder="contoh: bisnisanda.com" required>
+                                <select id="domainExt">
+                                    <option value=".com">.com</option>
+                                    <option value=".id">.id</option>
+                                    <option value=".co.id">.co.id</option>
+                                    <option value=".my.id">.my.id</option>
+                                </select>
+                                <button type="submit" class="btn btn-primary">Cek Domain</button>
+                            </form>
+                            <div id="domainResult" class="domain-result"></div>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="hero-card main-preview">
+                            <div class="card-top">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                                <span class="preview-title">MaliaCode Ecosystem v2.6</span>
+                            </div>
+                            <div class="stat-grid">
+                                <div class="stat-box">
+                                    <h3>50+</h3>
+                                    <p>Source Code Siap Pakai</p>
+                                </div>
+                                <div class="stat-box">
+                                    <h3>99.9%</h3>
+                                    <p>Uptime Server Hosting</p>
+                                </div>
+                                <div class="stat-box">
+                                    <h3>1.2K+</h3>
+                                    <p>Klien &amp; Developer</p>
+                                </div>
+                                <div class="stat-box">
+                                    <h3>24/7</h3>
+                                    <p>Dukungan Teknis</p>
+                                </div>
+                            </div>
+                            <div class="ecosystem-pills">
+                                <span>💻 Source Code</span>
+                                <span>☁️ Cloud Hosting</span>
+                                <span>🛍️ Integrasi Marketplace</span>
+                                <span>🎨 UI Kit &amp; Template</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KATEGORI UNGGULAN -->
+            <div class="section bg-light">
+                <div class="container">
+                    <div class="section-header center">
+                        <span class="sub-badge">LAYANAN &amp; KATEGORI</span>
+                        <h2>Solusi Digital Lengkap untuk Kebutuhan Anda</h2>
+                        <p>Dari kode sumber aplikasi hingga infrastruktur hosting dan toko online siap jualan.</p>
+                    </div>
+
+                    <div class="category-grid">
+                        <div class="cat-card" onclick="filterAndGo('Source Code Program')">
+                            <div class="cat-icon">💻</div>
+                            <h3>Source Code Program</h3>
+                            <p>Aplikasi Kasir POS, Sistem Akademik, ERP, dan Web Company Profile siap kustomisasi.</p>
+                            <span class="cat-link">Lihat Koleksi →</span>
+                        </div>
+                        <div class="cat-card" onclick="filterAndGo('Web Hosting & Domain')">
+                            <div class="cat-icon">☁️</div>
+                            <h3>Web Hosting &amp; Domain</h3>
+                            <p>Hosting NVMe SSD berkecepatan tinggi, SSL gratis, dan aktivasi domain instan.</p>
+                            <span class="cat-link">Pilih Paket →</span>
+                        </div>
+                        <div class="cat-card" onclick="filterAndGo('Marketplace & E-Commerce')">
+                            <div class="cat-icon">🛍️</div>
+                            <h3>Marketplace &amp; E-Commerce</h3>
+                            <p>Setup toko Shopee &amp; Ralali B2B, katalog digital, dan sistem manajemen pesanan.</p>
+                            <span class="cat-link">Pelajari Detail →</span>
+                        </div>
+                        <div class="cat-card" onclick="filterAndGo('Template & UI Kit')">
+                            <div class="cat-icon">🎨</div>
+                            <h3>Template &amp; UI Kit</h3>
+                            <p>Desain antarmuka modern, landing page konversi tinggi, dan komponen web responsif.</p>
+                            <span class="cat-link">Eksplorasi →</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUK TERLARIS -->
+            <div class="section">
+                <div class="container">
+                    <div class="section-header flex-between">
+                        <div>
+                            <span class="sub-badge">PRODUK PILIHAN</span>
+                            <h2>Produk Digital Terlaris</h2>
+                        </div>
+                        <button class="btn btn-outline" onclick="navigateTo('produk')">Lihat Semua Produk →</button>
+                    </div>
+                    <div id="featuredProductsGrid" class="products-grid"></div>
+                </div>
+            </div>
+
+            <!-- CTA BANNER -->
+            <div class="section">
+                <div class="container">
+                    <div class="cta-banner">
+                        <div>
+                            <h2>Siap Memulai Transformasi Digital Anda?</h2>
+                            <p>Dapatkan source code berkualitas, hosting stabil, atau konsultasi proyek khusus bersama tim MALIAACODE.</p>
+                        </div>
+                        <div class="cta-banner-actions">
+                            <button class="btn btn-white" onclick="navigateTo('produk')">Mulai Belanja</button>
+                            <button class="btn btn-outline-white" onclick="navigateTo('kontak')">Hubungi Tim</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE: TENTANG KAMI ==================== -->
+        <section id="page-tentang" class="page-section">
+            <div class="page-banner">
+                <div class="container">
+                    <span class="sub-badge">TENTANG KAMI</span>
+                    <h1>Membangun Masa Depan Produk Digital Indonesia</h1>
+                    <p>MALIAACODE hadir sebagai pusat portofolio dan penyedia solusi teknologi praktis bagi pelajar, developer, UMKM, hingga perusahaan.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="container about-grid">
+                    <div class="about-text">
+                        <h2>Siapa Kami?</h2>
+                        <p>
+                            <strong>MALIAACODE Digital Hub</strong> didirikan oleh <strong>Malia Nadhira Febrianti</strong> dengan visi menghadirkan produk digital yang bersih, terstruktur, dan mudah diimplementasikan tanpa hambatan teknis yang rumit.
+                        </p>
+                        <p>
+                            Kami menggabungkan pengembangan perangkat lunak (<em>Source Code Program</em>), penyediaan infrastruktur server (<em>Web Hosting &amp; Domain</em>), serta solusi pemasaran <em>Marketplace</em> dalam satu ekosistem terpadu.
+                        </p>
+
+                        <div class="vision-cards">
+                            <div class="v-card">
+                                <h4>🎯 Misi Kami</h4>
+                                <p>Menyediakan kode sumber dan layanan web berkualitas tinggi dengan dokumentasi jelas serta dukungan responsif.</p>
+                            </div>
+                            <div class="v-card">
+                                <h4>⚡ Standar Kualitas</h4>
+                                <p>Setiap produk melewati uji responsivitas, keamanan dasar, dan optimasi performa sebelum dirilis.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-profile-card">
+                        <div class="profile-avatar">MN</div>
+                        <h3>Malia Nadhira Febrianti</h3>
+                        <p class="role">Founder &amp; Lead Web Developer — MALIAACODE</p>
+                        <ul class="profile-list">
+                            <li><span>Fokus Utama:</span> Full-Stack Web Development &amp; Digital Products</li>
+                            <li><span>Latar Belakang:</span> Rekayasa Perangkat Lunak &amp; Gim (PPLG)</li>
+                            <li><span>Lokasi:</span> Indonesia</li>
+                        </ul>
+                        <button class="btn btn-primary btn-block" onclick="navigateTo('kontak')">Terhubung dengan Kami</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE: PRODUK ==================== -->
+        <section id="page-produk" class="page-section">
+            <div class="page-banner">
+                <div class="container">
+                    <span class="sub-badge">KATALOG PRODUK DIGITAL</span>
+                    <h1>Eksplorasi Produk &amp; Layanan Kami</h1>
+                    <p>Pilih kategori atau cari produk digital yang sesuai dengan kebutuhan proyek dan bisnis Anda.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="container">
+                    <!-- FILTER & SEARCH BAR -->
+                    <div class="catalog-controls">
+                        <div class="filter-tabs" id="categoryTabs">
+                            <button class="tab-btn active" onclick="setCategory('Semua', this)">Semua</button>
+                            <button class="tab-btn" onclick="setCategory('Source Code Program', this)">Source Code Program</button>
+                            <button class="tab-btn" onclick="setCategory('Web Hosting & Domain', this)">Web Hosting &amp; Domain</button>
+                            <button class="tab-btn" onclick="setCategory('Marketplace & E-Commerce', this)">Marketplace &amp; E-Commerce</button>
+                            <button class="tab-btn" onclick="setCategory('Template & UI Kit', this)">Template &amp; UI Kit</button>
+                        </div>
+
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Cari produk (misal: Kasir, Hosting, Shopee)..." oninput="renderCatalog()">
+                        </div>
+                    </div>
+
+                    <!-- CATALOG GRID -->
+                    <div id="catalogGrid" class="products-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE: DETAIL PRODUK ==================== -->
+        <section id="page-detail" class="page-section">
+            <div class="section">
+                <div class="container">
+                    <button class="back-btn" onclick="navigateTo('produk')">← Kembali ke Katalog Produk</button>
+                    <div id="productDetailContainer" class="detail-wrapper"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE: TESTIMONI ==================== -->
+        <section id="page-testimoni" class="page-section">
+            <div class="page-banner">
+                <div class="container">
+                    <span class="sub-badge">TESTIMONI KLIEN</span>
+                    <h1>Apa Kata Pengguna Produk MALIAACODE?</h1>
+                    <p>Ulasan nyata dari pelaku UMKM, programmer, dan mitra bisnis yang telah menggunakan solusi digital kami.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="container">
+                    <div class="testi-grid">
+                        <div class="testi-card">
+                            <div class="stars">★★★★★</div>
+                            <p>"Source code aplikasi kasir POS-nya sangat rapi dan mudah dipahami. Dalam sehari sudah bisa langsung dipakai untuk operasional toko kami."</p>
+                            <div class="testi-user">
+                                <div class="avatar">AR</div>
+                                <div>
+                                    <h4>Andi Rahmat</h4>
+                                    <small>Pemilik Minimarket Mandiri</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testi-card">
+                            <div class="stars">★★★★★</div>
+                            <p>"Paket Cloud Hosting Bisnis dari MALIAACODE cepat dan stabil. Proses migrasi website perusahaan juga dibantu sampai tuntas tanpa downtime."</p>
+                            <div class="testi-user">
+                                <div class="avatar">SN</div>
+                                <div>
+                                    <h4>Siti Nurhaliza</h4>
+                                    <small>Digital Marketer &amp; UMKM</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testi-card">
+                            <div class="stars">★★★★★</div>
+                            <p>"Sangat terbantu dengan paket optimasi toko Shopee &amp; katalog B2B Ralali. Tampilan toko jadi lebih profesional dan pesanan meningkat."</p>
+                            <div class="testi-user">
+                                <div class="avatar">BP</div>
+                                <div>
+                                    <h4>Budi Pratama</h4>
+                                    <small>Distributor Perlengkapan Kantor</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE: KONTAK ==================== -->
+        <section id="page-kontak" class="page-section">
+            <div class="page-banner">
+                <div class="container">
+                    <span class="sub-badge">HUBUNGI KAMI</span>
+                    <h1>Konsultasikan Kebutuhan Digital Anda</h1>
+                    <p>Punya pertanyaan seputar lisensi source code, spesifikasi hosting, atau pembuatan website custom? Tim kami siap membantu.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="container contact-grid">
+                    <div class="contact-details">
+                        <h3>Informasi Kontak</h3>
+                        <p>Hubungi kami melalui kanal resmi berikut untuk respons cepat di jam kerja.</p>
+
+                        <div class="info-item">
+                            <div class="info-icon">📧</div>
+                            <div>
+                                <strong>Email Resmi</strong>
+                                <p>maliaacode@email.com</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">📱</div>
+                            <div>
+                                <strong>WhatsApp / Telepon</strong>
+                                <p>0838-5369-2972</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div>
+                                <strong>Lokasi Operasional</strong>
+                                <p>Indonesia (Layanan Online Nasional)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="contact-form" onsubmit="submitContact(event)">
+                        <h3>Kirim Pesan Langsung</h3>
+                        <div class="form-group">
+                            <label for="cName">Nama Lengka
